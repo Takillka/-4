@@ -1,0 +1,81 @@
+'''Задани 1 '''
+
+import math
+
+class Shape:
+    def area(self): return 0.0
+    def perimeter(self): return 0.0
+
+class Circle(Shape):
+    def __init__(self, r):
+        if r <= 0: raise ValueError("Радиус > 0")
+        self.r = r
+    def area(self): return math.pi * self.r ** 2
+    def perimeter(self): return 2 * math.pi * self.r
+
+class Triangle(Shape):
+    def __init__(self, a, b, c):
+        if any(s <= 0 for s in (a, b, c)): 
+            raise ValueError("Стороны > 0")
+        if (a+b<=c) or (a+c<=b) or (b+c<=a):
+            raise ValueError("Не треугольник")
+        self.a, self.b, self.c = a, b, c
+    def area(self):
+        p = self.perimeter() / 2
+        return math.sqrt(p*(p-self.a)*(p-self.b)*(p-self.c))
+    def perimeter(self): return self.a + self.b + self.c
+
+c = Circle(5)
+t = Triangle(3, 4, 5)
+print(f"Круг: S={c.area():.1f}, P={c.perimeter():.1f}")
+print(f"Треугольник: S={t.area():.1f}, P={t.perimeter():.1f}")
+
+'''Задание 2'''
+class Rectangle:
+    def __init__(self, w, h):
+        if w <= 0 or h <= 0: 
+            raise ValueError("w>0, h>0")
+        self.w, self.h = w, h
+    def area(self): return self.w * self.h
+    def perimeter(self): return 2*(self.w + self.h)
+    def is_square(self): return self.w == self.h
+
+r = Rectangle(4, 5)
+print(f"Прямоугольник {r.w}x{r.h}:")
+print(f"Площадь={r.area()}, Периметр={r.perimeter()}")
+print(f"Квадрат? {r.is_square()}")
+
+'''Задание4'''
+class BankAccount:
+    def __init__(self, name, balance=0):
+        self.__name = name
+        self.__balance = max(0, balance)
+    
+    def deposit(self, amount):
+        if amount <= 0: 
+            print("Ошибка: сумма > 0")
+            return False
+        self.__balance += amount
+        return True
+    
+    def withdraw(self, amount):
+        if amount <= 0: 
+            print("Ошибка: сумма > 0")
+            return False
+        if amount > self.__balance:
+            print("Ошибка: недостаточно средств")
+            return False
+        self.__balance -= amount
+        return True
+    
+    def get_balance(self): return self.__balance
+    def get_name(self): return self.__name
+
+
+acc = BankAccount("Иван", 1000)
+print(f"Владелец: {acc.get_name()}")
+acc.deposit(500)
+print(f"Баланс после пополнения: {acc.get_balance()}")
+acc.withdraw(300)
+print(f"Баланс после снятия: {acc.get_balance()}")
+acc.withdraw(2000)  
